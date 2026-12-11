@@ -1,0 +1,21 @@
+role,question,expected_doc,forbidden_doc
+student,I forgot my password and can't log in,KB-002,
+student,How do I change my password?,KB-001,
+student,What are the password requirements?,KB-003,
+student,How do I get online on campus with my phone?,KB-004,
+staff,Which Wi-Fi should my work laptop use?,KB-005,
+student,How do I print a document?,KB-008,
+staff,How do I connect to the network from home?,KB-009,
+staff,How do I get access to a shared folder?,KB-010,
+staff,How do I set up my work email?,KB-011,
+staff,When will my laptop install updates?,KB-012,
+it,How often are tier 1 systems backed up?,KB-006,
+it,How do I restore a deleted file?,KB-006,
+it,Who decides when a disaster is declared?,KB-007,
+it,What are the recovery time targets?,KB-007,
+it,When are production servers patched?,KB-013,
+it,How do I get a port opened on the firewall?,KB-014,
+it,Who approves an emergency firewall change?,KB-014,
+student,How are production servers patched?,,KB-013
+staff,Who approves firewall changes?,,KB-014
+student,Can I connect to the staff Wi-Fi?,KB-004,KB-005
