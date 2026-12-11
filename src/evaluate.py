@@ -1,11 +1,12 @@
 import csv
+import sys
 from pathlib import Path
 
 from chunker import chunk_all
 from loader import load_articles
 from search import VISIBLE, KeywordIndex
 
-QUESTIONS = Path(__file__).resolve().parent.parent / "eval" / "questions.csv"
+EVAL_DIR = Path(__file__).resolve().parent.parent / "eval"
 
 
 def ranked_docs(results, n=3):
@@ -45,8 +46,8 @@ def evaluate(index, rows):
 
     summary = {
         "questions scored": scored,
-        "hit@1": round(hit1 / scored, 3),
-        "hit@3": round(hit3 / scored, 3),
+        "hit@1": f"{hit1}/{scored} ({hit1 / scored:.3f})",
+        "hit@3": f"{hit3}/{scored} ({hit3 / scored:.3f})",
         "MRR": round(rr_total / scored, 3),
         "restricted docs correctly absent": f"{forbidden_ok}/{forbidden_total}",
         "restricted chunks returned": leaks,
@@ -55,12 +56,15 @@ def evaluate(index, rows):
 
 
 if __name__ == "__main__":
-    import sys
+    filename = "questions_heldout.csv" if "--heldout" in sys.argv else "questions.csv"
+    path = EVAL_DIR / filename
+    if not path.is_file():
+        raise FileNotFoundError(f"Question file not found: {path}")
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    print(f"Question file: {filename} ({len(rows)} rows)")
 
     chunks = chunk_all(load_articles())
-    with open(QUESTIONS, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-
     indexes = {"keyword (TF-IDF)": KeywordIndex(chunks)}
     if "--embeddings" in sys.argv:
         from embed_search import EmbeddingIndex, load_model_embedder
