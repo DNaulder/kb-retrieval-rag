@@ -55,19 +55,26 @@ def evaluate(index, rows):
 
 
 if __name__ == "__main__":
+    import sys
+
     chunks = chunk_all(load_articles())
-    index = KeywordIndex(chunks)
     with open(QUESTIONS, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    summary, misses, ranked_lower = evaluate(index, rows)
-    for key, value in summary.items():
-        print(f"{key}: {value}")
+    indexes = {"keyword (TF-IDF)": KeywordIndex(chunks)}
+    if "--embeddings" in sys.argv:
+        from embed_search import EmbeddingIndex, load_model_embedder
 
-    print("\nMisses:")
-    for question, expected, got in misses:
-        print(f"  {question!r}\n    expected {expected}, got {got}")
+        indexes["embeddings (MiniLM)"] = EmbeddingIndex(chunks, load_model_embedder())
 
-    print("\nFound but not first:")
-    for question, expected, got in ranked_lower:
-        print(f"  {question!r}\n    expected {expected}, got {got}")
+    for name, index in indexes.items():
+        summary, misses, ranked_lower = evaluate(index, rows)
+        print(f"\n=== {name} ===")
+        for key, value in summary.items():
+            print(f"{key}: {value}")
+        print("Misses:")
+        for question, expected, got in misses:
+            print(f"  {question!r}\n    expected {expected}, got {got}")
+        print("Found but not first:")
+        for question, expected, got in ranked_lower:
+            print(f"  {question!r}\n    expected {expected}, got {got}")

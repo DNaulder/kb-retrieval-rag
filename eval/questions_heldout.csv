@@ -1,0 +1,9 @@
+role,question,expected_doc,forbidden_doc
+student,My account is locked and I don't remember my login details,KB-002,
+student,Is there a minimum length for my password?,KB-003,
+staff,How can I connect my personal tablet to the internet at work?,KB-004,
+staff,How do I make photocopies?,KB-008,
+it,How long is backup data kept for the development server?,KB-006,
+it,Can a firewall rule be made temporary?,KB-014,
+student,How do I restore a deleted file from backup?,,KB-006
+staff,What is the recovery time target for the main database?,,KB-007
